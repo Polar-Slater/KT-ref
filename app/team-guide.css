@@ -1,0 +1,64 @@
+.teamJump,.recentTeams,.typeFilters,.typeHeading,.teamSummary,.teamSummary>div,.tacBand h2,.ruleDeck h2{display:flex;align-items:center;gap:10px}
+.teamJump .pick,.recentTeams button{flex:none}
+.banner .meta{max-width:calc(100% - 154px);line-height:1.5}
+#modal.matchPloys{width:min(950px,95vw)}
+.matchPloys .ruleDeck{padding:0 14px 16px}
+.matchPloys .intelGrid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.recentTeams{overflow:auto;scrollbar-width:none;gap:6px}
+.recentTeams button{border:1px solid #ffffff36;border-radius:5px;padding:6px 10px;font-size:13px;background:#171a1dbf;color:#e6e7e8}
+.recentTeams button:hover{border-color:var(--hot)}
+.typeHeading,.teamSummary{justify-content:space-between;flex-wrap:wrap}
+.typeHeading .text{font-size:14px;margin:0;min-height:36px}
+.typeFilters,.teamSummary>div{flex-wrap:wrap;gap:8px}
+.teamSummary{background:#1b1e21;border:1px solid var(--line);padding:13px 16px;border-radius:7px}
+.teamSummary strong{font:600 19px var(--face);text-transform:uppercase;margin-right:8px}
+.recon{--accent:#77dbc9}
+.security{--accent:#86bcff}
+.destroy{--accent:#ff9380}
+.infiltration{--accent:#c3a1f7}
+.typeChip{color:var(--accent,#e7e8ea);font-weight:600;font-size:14px;background:#1b2024;border:1px solid #44494f;border-radius:5px;min-height:38px;padding:6px 13px;gap:6px}
+.typeChip svg{width:17px}
+.typeChip:hover,.typeChip[aria-pressed=true]{border-color:currentColor;background:#2e3438}
+.typeChip.all[aria-pressed=true]{color:#ff9462;background:#34241e}
+.tacHint{color:#c9cbcd;margin:12px 0;line-height:1.5}
+.tacBand h2,.ruleDeck h2{font-size:23px;margin:22px 0 11px;color:var(--accent,#ddd);letter-spacing:.5px}
+.tacBand:lang(zh) h2,.ruleDeck:lang(zh) h2{font-size:19px}
+.ruleDeck h2 small{font:normal 13px "Segoe UI","Microsoft YaHei",sans-serif;text-transform:none;letter-spacing:0;color:var(--soft)}
+.kind2{--accent:#87d7c9}
+.kind3{--accent:#ffa26d}
+.intelGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ruleDeck .intelGrid{grid-template-columns:repeat(auto-fit,minmax(min(287px,100%),1fr))}
+.tacTile,.intelCard{display:flex;flex-direction:column;background:#1b1e20;overflow:hidden;border-radius:7px;border:1px solid #373b40;border-top:2px solid var(--accent,#545960)}
+.tacTile h3{font-size:22px;letter-spacing:.4px;padding:14px 17px;border-bottom:1px solid #343b40;background:#212629}
+.tacTile:lang(zh) h3{font-size:18px}
+.tacTile b,.intelNote strong{font:600 16px var(--face);text-transform:uppercase;letter-spacing:.45px;color:var(--accent);padding:14px 17px 5px}
+.tacTile p,.intelNote p{font-size:15px;line-height:1.55;padding:0 17px;color:#e1e3e4;overflow-wrap:anywhere}
+.tacTile p:last-of-type{padding-bottom:17px}
+.tacMore{margin-top:auto;padding:13px 17px;font-size:14px;border-top:1px solid var(--line);color:var(--accent)}
+.tacMore svg:last-child{margin-left:auto;width:16px}
+.intelCard .rule{border:0;min-height:56px}
+.intelCard .rule .row{padding:14px;gap:6px;min-width:0;font-size:15px;font-weight:600}
+.intelCard .rule .row span{overflow-wrap:anywhere;min-width:0}
+.intelCard .rule .row small{font-weight:400;font-size:12px}
+.intelCard .rule .row svg{width:15px}
+.intelCard .rule .partcount{margin:2px 0 0 5px}
+.intelNote{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.intelNote strong{display:block;padding:0 0 5px;color:#aeb8be;font-size:14px}
+.intelNote p{font-size:14px;padding:0}
+.intelNote p+p{margin-top:9px}
+.intelNote.ruling{border-top-color:#33504e;background:#1b2a2c;flex:1}
+.intelNote.ruling strong{color:#80dacc}
+#modal .tacMismatch{color:#ffae7f;line-height:1.5}
+@media(max-width:960px){.intelGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .banner .meta{max-width:100%}
+ .teamJump{padding-right:44px}
+ .recentTeams button{padding:7px 9px;font-size:12px}
+ .typeChip{padding:7px;font-size:13px;min-height:39px}
+ .typeFilters{gap:6px}
+ .teamSummary{padding:12px}
+ .typeHeading{gap:4px}
+ .tacBand h2,.ruleDeck h2{margin:16px 0 10px}
+ .tacTile p{font-size:14px}
+}
+@media(max-width:620px){.intelGrid,.ruleDeck .intelGrid{grid-template-columns:minmax(0,1fr);gap:10px}}

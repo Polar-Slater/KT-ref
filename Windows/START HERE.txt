@@ -1,0 +1,35 @@
+KILL TEAM FIELD GUIDE  /  杀戮小队战地指南
+Windows x64   •   English / 简体中文
+
+On another Windows PC
+
+1. Copy the Windows ZIP to the new PC. Right-click it and choose Extract All.
+   Use a short local folder such as C:\Games\KillTeam. Allow 500 MB for the ZIP
+   and extracted files together.
+2. In the extracted folder, open Windows and double-click Kill Team Guide.exe.
+   Keep Windows and app together. All English and Chinese rules work offline.
+3. Optional — right-click the extracted EXE and create a new shortcut on that PC.
+   Search in the guide. No PDF folder or separate rule download is required.
+
+If the app reports a missing WebView2 Runtime, install Microsoft's Evergreen
+Runtime for x64, then open the app again.
+https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download
+
+Saved rosters, favorites, settings and games stay with the Windows user on each
+PC. They do not sync through the ZIP or OneDrive. Keep your original PC's data
+if you need those saves. To update, extract the new ZIP into a fresh folder
+and open its EXE using the same Windows account.
+
+在另一台 Windows 电脑上使用
+
+1. 将 Windows 压缩包复制到新电脑，右键选择“全部解压缩”。
+   建议解压到 C:\Games\KillTeam 等较短的本地路径。压缩包和解压文件合计预留 500 MB。
+2. 在解压后的文件夹中打开 Windows，双击 Kill Team Guide.exe。
+   请将 Windows 和 app 两个文件夹保留在同一目录下。双语规则均可离线使用。
+3. 可为解压后的启动程序新建桌面快捷方式。直接在应用内搜索，无需另行下载规则或复制 PDF。
+
+如果提示缺少 WebView2 运行时，请使用上方的微软链接安装 x64 版 Evergreen 运行时，再打开应用。
+
+已存编成、收藏、设置和对战记录保存在每台电脑的 Windows 用户资料中。
+压缩包和 OneDrive 不会自动同步这些数据。如需保留存档，请保留原电脑上的应用数据。
+更新时将新版解压到新文件夹，用同一 Windows 帐户打开新版程序。

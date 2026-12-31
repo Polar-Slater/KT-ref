@@ -1,0 +1,22 @@
+.currentProfile,.readerRuling{color:#f5e9df;background:#2b211c;border:1px solid #624531;border-left:3px solid var(--hot);border-radius:6px;padding:12px 15px;font-size:14px;line-height:1.5}
+.currentProfile{margin:0 0 14px}
+.currentProfile .text,.reviews .text,.readerRuling summary{color:#ffab78;font-weight:600}
+.currentProfile p,.readerRuling p{padding:6px 0 0}
+.reviews .reviewSource,.reviews article>div{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.reviews .reviewSource{padding:12px 18px 4px;justify-content:space-between}
+.reviews small{display:block;line-height:1.55;padding:7px 18px 14px;color:var(--soft)}
+.reviews article{border-top:1px solid var(--line);padding:12px 18px}
+.reviews .text{min-height:31px;gap:5px;font-size:15px}
+.reviews article p{font-size:15px;line-height:1.55;padding:4px 0 1px}
+.reviews .text svg,.currentProfile svg{width:15px;height:15px;flex-shrink:0}
+dialog .reviews{margin:0;border:0;border-radius:0}
+.readerRuling{border-radius:0;max-height:25dvh;overflow:auto;flex-shrink:0}
+.readerRuling summary{cursor:pointer}
+.currentRule p{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .reviews article,.reviews .reviewSource,.currentProfile,.readerRuling{padding:10px 12px}
+ .reviews article p,.currentProfile p,.readerRuling p{font-size:14px}
+ .reviews .outline{font-size:13px;padding:0 8px}
+ .reviews small{padding:3px 12px 12px}
+ .readerRuling{max-height:20dvh}
+}

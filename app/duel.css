@@ -1,0 +1,77 @@
+.opponentPick,.killDetails,.reserve{background:#1b242e;border:1px solid #3a5065;border-radius:6px;padding:14px}
+.opponentPick{margin:0 20px 18px}
+.opponentPick label,.killDetails label,.opponentTitle,.reserve,.dicePrompt,.rollButtons{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;flex-wrap:wrap}
+.opponentPick select{flex:1;min-width:min(100%,185px);max-width:460px}
+.opponentPick .rosterBar,.currentRule .rosterBar{padding:12px 0 0;margin:0}
+.opponentPick small,.killDetails small,.dicePanel small,.currentRule small{display:block;color:#b9c8d8;line-height:1.5;margin-top:9px}
+.opponentTitle{font:600 23px var(--face);padding:0 0 15px;color:#b3d8ff}
+.battleTop{flex-wrap:wrap}
+.battle .killLink{margin:8px 0 0;padding:6px 0;width:100%;justify-content:center;border-radius:4px;min-height:34px;font-weight:600;font-size:14px;color:#ffc5a5;background:#f88a4510;gap:4px}
+.battle .enemy .killLink{color:#c4e0ff;background:#71aaff10}
+.killLink svg{width:15px;height:15px}
+.killDetails{margin-bottom:10px;padding:10px}
+.killDetails select{max-width:60%}
+.sideTabs{position:sticky;top:0;z-index:2;background:#111314;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0 0}
+.sideTabs button{display:flex;align-items:flex-start;flex-direction:column;gap:4px;padding:10px 14px;border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:5px 5px 0 0;color:var(--soft);--side:var(--hot)}
+.sideTabs button+button{--side:#97c8ff}
+.sideTabs button[aria-pressed=true]{background:#232629;color:white;border-bottom-color:var(--side)}
+.sideTabs strong{font:600 22px/1.12 var(--face)}
+.sideTabs small{color:var(--side);font-weight:600}
+.sideTabs span{font-size:13px}
+#fieldNote{flex-basis:100%}
+.countOut{display:flex;align-items:center;gap:10px;margin:16px 14px 0;font-size:14px}
+.countOut input{width:20px;height:20px;accent-color:var(--hot)}
+.reserve{margin-top:12px;padding:8px 12px}
+.reserve [aria-pressed=true]{color:#80d7bb}
+.currentRule,.dicePanel{padding:20px}
+.currentRule strong{color:#ffac76}
+.currentRule p{padding:14px 0 0;line-height:1.6}
+.diceWeapon{font:inherit;text-decoration:underline dotted #c68d6a;text-underline-offset:4px;overflow-wrap:anywhere}
+.diceWeapon:hover{color:var(--hot)}
+dialog.diceDialog{width:min(480px,94vw)}
+.diceFields,.diceTotals,.faceKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.diceFields label,.diceTotals span{font-size:14px;font-weight:600}
+.diceFields select{display:block;width:100%;margin-top:6px}
+.diceTotals{margin-top:18px}
+.diceTotals span{text-align:center;border-radius:5px;padding:8px 3px}
+.diceTotals b{font:700 29px var(--face);display:block}
+.rolled{display:flex;gap:6px;flex-wrap:wrap;min-height:42px;margin:10px 0}
+.die{justify-content:center;min-height:40px;min-width:34px;font:700 23px var(--face);background:#313539;border:1px solid #585c61;border-radius:6px}
+.rolled .die{width:calc((100% - 30px) / 6)}
+.result0{background:#36201e;color:#ffa89b}
+.result1{background:#15352e;color:#85dcbd}
+.result2{background:#46301c;color:#ffbe69}
+.faceKeys{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0 16px}
+.faceKeys button:disabled{opacity:.4}
+.rollButtons button{flex:1;justify-content:center}
+@media(max-width:760px){
+ .sideTabs{gap:8px;margin-top:10px}
+ .sideTabs button{padding:8px}
+ .sideTabs strong{font-size:17px}
+ .sideTabs span,.battle .killLink{font-size:12px}
+ .opponentPick{margin:0 12px 14px;padding:11px}
+ .battleIntro .battleReview,.battleIntro>.rosterBar{padding:0 12px}
+ .dicePanel{padding:14px}
+ .reserve{gap:5px;font-size:13px}
+ .reserve .outline{padding:0 8px;font-size:13px}
+ .battleTop:has([data-do="game:advance"]) strong,.battleTop:has([data-do="game:resume"]) strong{flex-basis:100%}
+ .battleTop .primary{margin-left:auto}
+}
+
+.diceMode{display:flex;align-items:center;gap:3px;flex-wrap:wrap;font-size:13px;color:#c4cdd0}
+.diceMode span{margin-right:6px}
+.diceMode button{min-height:36px;border:1px solid var(--line);border-radius:5px;padding:0 10px;color:#d4dcdf;background:#181a1b;font-size:13px}
+.diceMode button[aria-pressed=true]{border-color:var(--hot);color:#ff995f;background:#362219}
+.dicePanel .diceMode{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.diceEntry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:8px 0}
+.diceEntry input{min-width:0;width:100%;height:42px;color:white;background:#111416;border:1px solid #565b61;border-radius:5px;padding:0 10px;font-size:16px}
+.diceEntry input:focus{outline:1px solid var(--hot)}
+.diceEntry input::placeholder{color:#adb6bb;font-size:14px}
+.diceEntry span{grid-column:1/-1;color:#ffad9b;font-size:14px}
+.diceEntry span:empty,.diceEntry:has(input:disabled){display:none}
+.diceEntry button:disabled{opacity:.55}
+.dicePanel .keys3{grid-template-columns:repeat(3,1fr)}
+.dicePanel>p{padding:8px 0;overflow-wrap:anywhere}
+.dicePanel .die{padding:0;min-width:0}
+.resolve .diceEntry{margin:0}
+.resolve .faceKeys{margin:0}

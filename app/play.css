@@ -1,0 +1,79 @@
+.cue{background:#1c2226;border:1px solid #3b454b;border-left:3px solid var(--hot);border-radius:6px;padding:12px;min-width:0;line-height:1.45}
+.cue summary{font-weight:600;cursor:pointer}
+.cue summary svg{vertical-align:middle;margin-right:6px}
+.cue summary small{display:inline;color:#bdc9d4;padding-left:6px;font-weight:400}
+.playTools>.cue{flex-basis:100%;width:100%}
+.cue p{margin:6px 0 0;padding:0}
+.cue .row,.abilityList .row{padding:10px}
+.abilityList .savedLine .text{min-height:36px;text-align:left}
+.resolve .spec .flag{padding:6px 0;border-top:1px solid #35393b}
+.resolve details[open] summary{margin-bottom:7px}
+.resolve .cue .text{font-size:14px}
+.markers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.markers select{padding:0 4px;margin-top:5px}
+.resolve .spec select{max-width:60%}
+.matchHub{padding-top:22px}
+.matchPick,.savedLine,.effectBar,.playTools,.rollChoices{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.matchPick{padding-bottom:18px;align-items:flex-end}
+.matchPick label,.resolve>label:not(.flag),.saveForm label{display:grid;gap:7px;min-width:0;font-size:14px;font-weight:600}
+.matchPick label{flex:1 1 240px}
+.matchPick select,.resolve select{width:100%}
+.library{margin:14px 0 23px}
+.savedLine{padding:14px 18px;border-top:1px solid var(--line);justify-content:space-between}
+.savedLine>div{min-width:0;overflow-wrap:anywhere}
+.savedLine .rosterBar,.library .savedLine .rosterBar{margin:0;padding:0;gap:4px}
+.savedLine small,.saveForm small,.playTools,.effectBar small,.resolve small{display:block;font-size:13px;line-height:1.5;color:#b8c1c6}
+.saveForm,.resolve{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}
+.saveForm input{height:44px;background:#111314;border:1px solid #565b61;border-radius:5px;font:inherit;color:white;padding:0 10px;width:100%}
+.effectBar{margin-top:6px;border-top:1px solid var(--line);justify-content:flex-end}
+.effectBar small{margin-right:auto}
+.playTools:not(:empty){display:flex;gap:14px;padding:10px 0 0}
+.playTools button{min-height:34px}
+.playTools strong{padding-left:12px;border-left:1px solid var(--line)}
+.playTools strong{color:var(--hot);margin-right:12px}
+.resolve h3{margin:0;font:600 21px var(--face)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair>div,.spec,.playLog{padding:12px;border-radius:6px;background:#111416;border:1px solid var(--line);overflow-wrap:anywhere;line-height:1.5}
+.pair>div{border-top:3px solid var(--hot)}
+.pair>div+div{border-top-color:#8faed0}
+.spec summary{margin-top:8px;color:var(--hot);cursor:pointer}
+.spec label,.flag{display:flex;align-items:center;gap:9px;min-height:36px;font-size:14px}
+.spec select{width:auto;margin-left:auto}
+.flag input{flex:none;margin:0}
+.resolve .rolled{flex-wrap:wrap}
+.resolve .die{padding:0}
+.resolve .rollChoices:empty,.resolve small:empty,.resolve .rolled:empty{display:none}
+.resolve .rollChoices button{flex:1 1 auto;justify-content:center}
+.resolve .primary,.saveForm button{justify-content:center}
+.resolveModal .dialogtop{z-index:3}
+.resourceGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.resourceCard{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--line);border-radius:8px;background:var(--block);color:#c9cdcf;text-decoration:none;line-height:1.5}
+.resourceCard:is(:hover,:focus-visible){border-color:var(--hot);background:#222629;outline:none}
+.resourceKind{display:flex;align-items:center;gap:9px;color:var(--hot);font:600 15px var(--face);letter-spacing:1.2px;text-transform:uppercase}
+.resourceKind svg:last-child{margin-left:auto}
+.resourceCard strong{font:700 clamp(24px,2.3vw,34px)/1.12 var(--face);color:#f4f3ed}
+.resourceCard small{border-top:1px solid var(--line);padding-top:12px;margin-top:auto;color:#b4c4ce;overflow-wrap:anywhere}
+.linkHint{color:var(--soft);margin:18px 0;font-size:14px}
+@media(max-width:900px){
+ .resourceGrid{grid-template-columns:1fr;gap:12px}
+ .resourceCard{padding:16px;gap:7px;font-size:14px}
+ .resourceCard small{border:0;padding:0}
+ .resourceKind{font-size:13px}
+}
+@media(min-width:761px) and (max-width:1340px){
+ .bar{gap:16px}nav{gap:16px}.search{width:auto}.search span,kbd,nav svg{display:none}
+}
+@media(min-width:761px) and (max-width:970px){
+ .bar{gap:10px;width:97%}nav{gap:11px}nav button{font-size:13px}.brand{font-size:20px;gap:6px}.brand small{font-size:10px;letter-spacing:1.5px}.logo{width:42px;height:42px}
+}
+@media(max-width:760px){
+ .matchHub{padding-top:12px}
+ .matchPick label{flex-basis:55%}
+ nav button{font-size:clamp(10px,2.9vw,12px);padding:0;min-width:0}
+ nav button:is([data-do="nav:team"],[data-do="nav:equip"]){flex-grow:1.22}
+ .saveForm,.resolve{padding:12px;gap:10px}
+ .pair>div{padding:8px;font-size:14px}
+ .savedLine{padding:12px}
+ .savedLine .rosterBar .text{font-size:13px;padding:4px}
+ .resolve .faceKeys{gap:4px}
+}

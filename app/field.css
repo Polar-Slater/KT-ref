@@ -1,0 +1,74 @@
+.filters,.mapPick,.drawMission{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px 10px}
+.filters label,.briefBody label{display:grid;gap:6px;min-width:0;color:#cbd2d6;font-size:13px;font-weight:600}
+.filters select,.briefBody select{width:100%;min-width:0;padding:9px 6px;border-radius:5px;border:1px solid #4b5256;background:#24292c;color:#fafafa;text-overflow:ellipsis;font-size:14px}
+.filters>div,.filters small{grid-column:1/-1;color:#cbd2d6}
+.filters>div{display:flex;align-items:center;gap:12px;padding:3px 0}
+.filters b,.filters .text,.mapSource .text,.gameMap .text,.briefBanner small{color:var(--hot)}
+#resetTeams{margin-left:auto;padding:5px}
+.lookup:has(.filters) .results{max-height:min(56dvh,calc(90dvh - 290px));min-height:110px}
+.lookup:has(.filters) .row small{max-width:44%;text-align:right;white-space:normal;font-size:12px}
+.shelves{display:flex;flex-wrap:wrap;gap:6px}
+.shelves button,.boardTools button{justify-content:space-between;flex:1 0 auto;gap:8px;border-radius:5px;background:#1e2225;border:1px solid var(--line);padding:11px 13px;font-weight:600;font-size:14px}
+.shelves small{color:#aeb6bd;font-size:12px}
+.shelves .chosen{border-color:var(--hot);color:var(--hot);background:#34241e}
+.libraryTools,.gameMap,.boardTools,.zoneLine{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.libraryTools button{padding:9px 12px}
+.inlineTopic,.missionText{border-bottom:1px solid var(--line);padding:14px 18px}
+.inlineTopic{background:#1b1d1f}
+.inlineTopic button:not(.termLink){font:600 20px var(--face);color:var(--hot)}
+.inlineTopic p,.missionText p{padding:8px 0 0}
+.missionText summary,.lineup summary{cursor:pointer;font-weight:600}
+button.termLink{display:inline;padding:0;margin:0;border:0;border-radius:0;font:inherit;line-height:inherit;letter-spacing:inherit;background:none;color:#a7d5e9;text-decoration:underline dotted #6494aa;text-underline-offset:3px;text-transform:inherit}
+button.termLink:hover{color:#ffae7b}
+.briefBanner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:18px 0;padding:22px;border:1px solid #544035;border-radius:8px;background:linear-gradient(110deg,#272524,#1b1e21 50%,#37251c)}
+.briefBanner small{font-weight:bold;letter-spacing:1px}
+.briefBanner h2{font:700 28px var(--face);margin:6px 0}
+.briefBanner span,.mapSource,.briefNote{color:#c0c7cc;font-size:14px;line-height:1.5}
+.gameMap{justify-content:space-between}
+.briefing{width:min(720px,95vw)}
+.briefSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:12px 16px 0}
+.briefSteps span{font-weight:600;border-bottom:3px solid var(--line);text-align:center;color:var(--soft);padding:5px 0 10px;font-size:14px}
+.briefSteps .active{border-color:var(--hot);color:var(--hot)}
+.briefBody{padding:16px}
+.briefNote{margin:12px 0}
+.drawMission{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.briefFoot{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;background:#181b1d;padding:12px 16px;border-top:1px solid var(--line);z-index:1}
+.briefFoot button:disabled{opacity:.48}
+.briefFoot .primary{min-width:110px;justify-content:center}
+.lineup,.privatePick{width:100%;padding:14px;margin:8px 0;border:1px solid #3c454a;border-radius:6px;background:#15191c}
+.lineup small{display:block;margin:8px 0;color:#bfc8ce}
+.lineup .warning{color:#f6a870}
+.lineup .checked{color:#8ad9b3}
+.lineup details>div{padding:10px 0 0;border-top:1px solid var(--line)}
+.lineup summary{padding:6px 0}
+.privatePick{justify-content:space-between}
+.zoneLine strong{color:var(--hot);margin-left:auto}
+.boardTools button{padding:9px 6px;font-size:13px;justify-content:center}
+.mapPan{overflow:auto;background:#10161a;border:1px solid #617079;overscroll-behavior:contain}
+svg.mapBoard{display:block;height:auto;max-width:none;stroke:none;fill:none;font-family:system-ui,sans-serif}
+.mapBoard g[role]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.mapBoard g[role]:focus-visible>circle:first-of-type{stroke:#ffe28a;stroke-width:.12}
+.mapBoard g[role][aria-pressed=true] text{fill:#ffe260;stroke:#612810;stroke-width:.32}
+.mapBoard g[role][aria-pressed=true]>circle:first-of-type{stroke:#ffce54;stroke-width:.12;fill:#ffce5422}
+.mapBoard g[role]:is(:hover,:focus) text{fill:#ffe09d}
+.mapHint{padding:10px;background:#253036;color:#bce4f3;font-size:13px}
+.mapSides{display:flex;justify-content:space-between;padding:9px 0 0;color:#d9e6ee;font-size:13px;font-weight:600}
+.mapKey{display:flex;gap:7px 14px;flex-wrap:wrap;padding:12px 0;color:#ced4d8;font-size:13px}
+.mapKey b{color:#ffa06b}
+.mapKey button{display:inline-block;min-height:29px;border-bottom:1px dotted #59616a}
+.mapKey button.highlight{border-color:var(--hot);color:#fff;background:#3a2b23}
+.mapSource button{padding:6px}
+@media(max-width:650px){
+ .shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shelves button{padding:9px;font-size:13px;gap:4px}
+ .shelves button:last-child{grid-column:1/-1}
+ .briefSteps span,.filters select,.boardTools button{font-size:12px}
+ .libraryTools,.boardTools{gap:6px}
+ .libraryTools button{padding:9px;font-size:13px}
+ .briefBody{padding:12px}
+ .briefSteps{padding:8px 10px 0}
+ .filters{padding:0 10px 8px}
+ .gameMap button{font-size:13px}
+ .briefBanner{padding:16px}
+}

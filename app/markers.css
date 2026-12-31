@@ -1,0 +1,43 @@
+.markerView{padding-bottom:20px}
+.markerTop,.markerSwitch,.markerFocus>div,.genericKey{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.markerTop{justify-content:space-between;margin:5px 0 20px}
+.markerTop h2,.markerFocus h2{margin:0}
+.markerView h3{font-size:17px;letter-spacing:.04em;color:#ff9b65;margin:24px 0 12px}
+.markerView .text{margin:16px 16px 0 0}
+.markerHelp{padding:12px 14px;border-left:3px solid var(--hot);background:#252222;margin-bottom:14px}
+.markerGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(154px,100%),1fr));gap:10px}
+.markerTile{min-width:0;display:flex;align-items:center;flex-direction:column;border:1px solid #373c40;border-radius:8px;background:#1e2123;padding:10px;gap:6px;line-height:1.32;font-size:15px;text-align:center;overflow-wrap:anywhere}
+.markerTile:hover,.markerTile:focus-visible{border-color:var(--hot);background:#33251e}
+.markerArt{height:105px;display:flex;align-items:center;justify-content:center;max-width:100%;width:100%;background:#e6e8e8;border-radius:5px;padding:7px}
+.markerArt:has(.reverseCounter){background:#292d2f}
+.markerArt img{object-fit:contain;width:100%;height:100%}
+.markerTile b{padding:4px 0}
+.markerTile small,.markerFocus small{color:#b6bfc3}
+.reverseCounter{color:#ff9055;background:#202222;border:3px double #f77d37;display:grid;place-items:center;width:66px;aspect-ratio:1;border-radius:50%;font:600 30px var(--face)}
+.genericKey{margin-top:12px}
+.genericKey img{max-width:45%;max-height:82px;border-radius:4px}
+.markerModal{width:min(94vw,800px)}
+.markerModal .markerView,.markerSwitch,.markerFocus{padding:16px}
+.markerSwitch{border-bottom:1px solid var(--line);gap:8px}
+.markerSwitch button{white-space:normal;min-height:36px;height:auto;padding:7px 13px}
+.markerFocus{text-align:center}
+.markerFocus>div{justify-content:center;margin:12px auto 24px;gap:clamp(6px,2vw,22px);flex-wrap:nowrap}
+.markerFocus img{object-fit:contain;max-width:calc(100% - 108px);max-height:36vh;width:270px;border-radius:7px}
+.markerFocus p{margin:10px auto 20px}
+.markerFocus>.outline{margin:4px}
+.battleSummary{flex-wrap:wrap}
+.teamSummary{flex-wrap:wrap}
+.chip{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.nativeTable .chip{display:inline-block;vertical-align:middle}
+@media(max-width:540px){
+ .markerGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .markerTile{font-size:14px;padding:7px}
+ .markerTop{margin-bottom:12px}
+ .markerTop h2{font-size:20px}
+ .markerArt{height:94px}
+ .markerModal .markerView,.markerSwitch,.markerFocus{padding:10px}
+ .markerFocus>div button{min-width:35px;padding:0 6px}
+ .markerFocus img{max-width:calc(100% - 88px)}
+ .markerFocus h2{font-size:22px}
+ .nativeTable .chip{font-size:12px}
+}

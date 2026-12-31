@@ -1,0 +1,12 @@
+tmp/
+PDFs/
+Reference/
+Android/*.p12
+*.idsig
+*.apk
+*.exe
+*.dll
+__pycache__/
+app/book.js
+
+/Release/
