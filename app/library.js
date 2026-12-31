@@ -1,6 +1,6 @@
 // Named copies and working drafts have independent lifetimes.
 const libraryKey='fieldguide.rosterLibrary.v1'
-const library=JSON.parse(localStorage.getItem(libraryKey)||'[]')
+const library=readSavedCollection(libraryKey,[])
 const cloneRoster=x=>JSON.parse(JSON.stringify(x))
 const namedFor=s=>library.filter(x=>x.slug===s)
 const working=s=>({slug:s,roster:rosters[s]||newRoster(),equipment:gear[s]||[]})

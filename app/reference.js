@@ -1,3 +1,15 @@
+// Preserve unreadable saved data before falling back to an empty collection.
+function readSavedCollection(key, fallback){
+ const raw=localStorage.getItem(key)
+ if(raw===null)return fallback
+ try{
+  const value=JSON.parse(raw)
+  if(Array.isArray(fallback) ? Array.isArray(value) : value!==null && typeof value==='object' && !Array.isArray(value))return value
+ }catch(e){}
+ try{if(localStorage.getItem(key+'.invalid')===null)localStorage.setItem(key+'.invalid',raw)}catch(e){}
+ console.warn('Invalid saved data for '+key+'; using an empty collection.')
+ return fallback
+}
 // Use the same bilingual weapon labels as the datacards.
 const weaponNotes=[
  ['Set aside up to x attack dice as normal hits before rolling. Multiple instances can give Accurate 2.','掷骰前可将至多 x 枚攻击骰直接保留为普通成功。多个精准可改用精准 2。'],
@@ -29,7 +41,7 @@ topicGroups.push(['Universal equipment','通用装备'],['Tac Ops','战术行动
 topics.push(...extendedTopics)
 const topicById=new Map(topics.map(t=>[t.id,t]))
 const ruleScroll=[]
-const rulePins=new Set(JSON.parse(localStorage.getItem('fieldguide.rulePins.v1')||'[]'))
+const rulePins=new Set(readSavedCollection('fieldguide.rulePins.v1',[]))
 const rulePanel=document.querySelector('#reference')
 let ruleLang,trail=[]
 const mainIndex={q:'',g:-1},miniIndex={q:'',g:-1}

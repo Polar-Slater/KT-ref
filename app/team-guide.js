@@ -58,7 +58,7 @@ function tacPicker(side,n,t){
 }
 function recentTeams(){
  const key='fieldguide.recentTeams.v1'
- const prev=JSON.parse(localStorage.getItem(key)||'[]')
+ const prev=readSavedCollection(key,[])
  const others=prev.filter(s=>s!==team.slug&&teamArchetypes[s]).slice(0,3)
  const next=[team.slug,...others]
  if(prev[0]!==team.slug)localStorage.setItem(key,JSON.stringify(next))

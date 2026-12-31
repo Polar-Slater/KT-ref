@@ -1,0 +1,11 @@
+# Building from source
+
+The published Android APK and Windows x64 ZIP are available on the [Releases page](https://github.com/Polar-Slater/KT-ref/releases). Extract the Windows ZIP and run `Windows/Kill Team Guide.exe`; Android requires Android 8 or newer. The Windows app requires the Microsoft Edge WebView2 Runtime.
+
+Builds run on Windows using PowerShell 7.2 or later. The repository intentionally excludes generated binaries, SDKs, personal PDFs and signing keys. A fresh checkout needs the following before running `pwsh -File tools/release.ps1`:
+
+- Windows: .NET Framework 4 compiler at `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`; Microsoft.Web.WebView2 NuGet package **1.0.3405.78**. Copy `lib/net462/Microsoft.Web.WebView2.Core.dll` and `Microsoft.Web.WebView2.WinForms.dll`, and `runtimes/win-x64/native/WebView2Loader.dll`, into `Windows/`.
+- Android: JDK 17 in `tmp/deps/jdk-17*/`; Android SDK Build Tools 35.0.0 in `tmp/deps/sdk/android-15/`; Android SDK Platform 35 in `tmp/deps/sdk/android-35/`. The build-tools folder must include `aapt.exe`, `aapt2.exe`, `zipalign.exe`, `lib/d8.jar` and `lib/apksigner.jar`.
+- Android signing: place the existing PKCS#12 key at `Android/local-test.p12`. The current script expects the password `android`. Preserve the original key for updates: an APK signed with a different key cannot update an existing installation. For a separate local test installation, create a test key with JDK `keytool -genkeypair -keystore Android/local-test.p12 -storetype PKCS12 -storepass android -keypass android -alias fieldguide -validity 3650 -keyalg RSA -keysize 2048 -dname "CN=Local Test"`. Do not publish a private key. The existing signing arrangement is intended for testing, not production key management.
+
+Run `pwsh -File Windows/package.ps1` or `pwsh -File Android/build.ps1` to build one platform. The script writes verified packages under `Release/`; it removes older recognized Windows ZIPs. Run `node tools/storage-check.cjs` and `node tools/rosters.cjs` for source checks. The browser suite `node tools/check.cjs` additionally requires Node.js, Playwright and Microsoft Edge. Install Playwright locally (for example, `npm install --no-save playwright`) before running it.

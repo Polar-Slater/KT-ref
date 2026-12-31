@@ -1,6 +1,6 @@
 // Keep setup separate from the live game, roster collection and opponent editor.
 const briefingKey='fieldguide.briefings.v1'
-const briefings=JSON.parse(localStorage.getItem(briefingKey)||'{}')
+const briefings=readSavedCollection(briefingKey,{})
 let brief,privateSide=-1
 function saveBriefings(){localStorage.setItem(briefingKey,JSON.stringify(briefings))}
 function briefingBanner(){

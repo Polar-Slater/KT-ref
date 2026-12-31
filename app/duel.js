@@ -1,5 +1,5 @@
 // Opponent drafts live separately from both saved teams, even in a mirror match.
-const drafts=JSON.parse(localStorage.getItem('fieldguide.opponents.v1')||'{}')
+const drafts=readSavedCollection('fieldguide.opponents.v1',{})
 let editingOpponent=false
 function saveDraft(){
  localStorage.setItem('fieldguide.opponents.v1',JSON.stringify(drafts))

@@ -1,5 +1,5 @@
 // A game owns a snapshot. Editing a roster must never move damage to another operative.
-const battles=JSON.parse(localStorage.getItem('fieldguide.games.v1')||'{}')
+const battles=readSavedCollection('fieldguide.games.v1',{})
 const battleHistory={}
 function makeBattle(d,roster,equipment){
  const state=JSON.parse(JSON.stringify({roster,equipment}))
