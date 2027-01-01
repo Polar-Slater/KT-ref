@@ -1,6 +1,45 @@
 // Named copies and working drafts have independent lifetimes.
 const libraryKey='fieldguide.rosterLibrary.v1'
-const library=readSavedCollection(libraryKey,[])
+function hasProfile(slug,i){
+ const d=get(slug)
+ return !!(d?.team&&Number.isInteger(i)&&d.ops[i])
+}
+function cleanFavorites(prefs){
+ if(prefs.stars===undefined)return prefs
+ if(!Array.isArray(prefs.stars))return {...prefs,stars:[]}
+ const stars=prefs.stars.filter(key=>{
+  if(typeof key!=='string')return false
+  const [slug,index]=key.split(':'),i=Number(index)
+  return key===slug+':'+i&&hasProfile(slug,i)
+ })
+ return stars.length===prefs.stars.length?prefs:{...prefs,stars}
+}
+// Check stored shapes and references only. Incomplete drafts still belong in Saved.
+function validSavedRoster(entry){
+ const strings=a=>Array.isArray(a)&&a.every(v=>typeof v==='string')
+ const indices=a=>Array.isArray(a)&&a.every(Number.isInteger)
+ if(typeof entry?.id!=='string'||!/^[a-zA-Z0-9_-]+$/.test(entry.id)||
+    typeof entry.name!=='string'||!entry.name.trim()||!strings(entry.equipment))return false
+ const {slug,roster:r}=entry
+ if(!get(slug)?.team||!Array.isArray(r?.rows))return false
+ if(r.ploys!==undefined&&!strings(r.ploys)||r.tactics!==undefined&&!indices(r.tactics))return false
+ if(r.variants!==undefined&&(!r.variants||typeof r.variants!=='object'||Array.isArray(r.variants)||
+    !indices(Object.values(r.variants))))return false
+ return r.rows.every(row=>{
+  if(!Number.isInteger(row?.i)||!Number.isInteger(row.k)||row.k<0)return false
+  const source=row.from??slug
+  return hasProfile(source,row.i)&&row.k<(layouts[source][row.i]?.length||1)&&
+   (row.trait===undefined||Number.isInteger(row.trait))&&
+   (row.upgrades===undefined||indices(row.upgrades))
+ })
+}
+function readRosterLibrary(){
+ const entries=readSavedCollection(libraryKey,[],list=>{
+  const kept=list.filter(validSavedRoster)
+  return kept.length===list.length?list:kept
+ })
+ return entries.map(x=>({...x,roster:{...newRoster(),...x.roster}}))
+}
 const cloneRoster=x=>JSON.parse(JSON.stringify(x))
 const namedFor=s=>library.filter(x=>x.slug===s)
 const working=s=>({slug:s,roster:rosters[s]||newRoster(),equipment:gear[s]||[]})

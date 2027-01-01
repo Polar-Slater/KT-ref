@@ -1,14 +1,15 @@
-// Preserve unreadable saved data before falling back to an empty collection.
-function readSavedCollection(key, fallback){
+// A cleaner returns the original collection if intact, or a repaired copy.
+function readSavedCollection(key, fallback, cleanEntries){
  const raw=localStorage.getItem(key)
  if(raw===null)return fallback
- try{
-  const value=JSON.parse(raw)
-  if(Array.isArray(fallback) ? Array.isArray(value) : value!==null && typeof value==='object' && !Array.isArray(value))return value
- }catch(e){}
+ let value
+ try{value=JSON.parse(raw)}catch(e){}
+ const valid=value!==null&&typeof value==='object'&&Array.isArray(value)===Array.isArray(fallback)
+ const result=valid?(cleanEntries?cleanEntries(value):value):fallback
+ if(valid&&result===value)return value
  try{if(localStorage.getItem(key+'.invalid')===null)localStorage.setItem(key+'.invalid',raw)}catch(e){}
- console.warn('Invalid saved data for '+key+'; using an empty collection.')
- return fallback
+ console.warn('Skipped invalid saved data for '+key)
+ return result
 }
 // Use the same bilingual weapon labels as the datacards.
 const weaponNotes=[

@@ -21,7 +21,9 @@ const button=(action,content,cls='',label='')=>'<button class="'+cls+'" data-do=
 const teams=DB.filter(d=>d.team).sort((a,b)=>a.title[0].localeCompare(b.title[0]))
 const get=s=>DB.find(t=>t.slug===s)||missionDocs.find(t=>t.slug===s),lite=get('kill-team-lite-rules'),log=get('warcom-core-rules'),uni=get('universal-equipment')
 initSelection()
-let prefs=readSavedCollection('fieldguide',{})
+// Resolve saved profiles only after the team and loadout tables are ready.
+const library=readRosterLibrary()
+const prefs=readSavedCollection('fieldguide',{},cleanFavorites)
 let lang=prefs.lang||0, team=get(prefs.team)||get('wrecka-krew'), page='team',tab=0,idx=0,coreTab=0,eqTab=0
 let choices=prefs.choices||{},stars=prefs.stars||[],gear=prefs.gear||{},rosters=prefs.rosters||{}
 function store(){localStorage.fieldguide=JSON.stringify({lang,team:team.slug,choices,stars,gear,rosters})}

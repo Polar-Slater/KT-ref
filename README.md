@@ -1,5 +1,27 @@
 # Kill Team Field Guide / 杀戮小队战地指南
 
+## v1.31 · Favorites and saved rosters / 收藏特工与编成
+
+- **Windows and Android** now start even if the saved favorites list is damaged. The app skips invalid operative references and keeps valid favorites, language settings and loadout choices.
+- **Saved** opens even when a named roster is damaged. The app skips the affected copy as a whole. Other rosters and unfinished drafts remain available to load and edit.
+- **Recovery** keeps the first affected collection under its original key with `.invalid` appended when local storage permits. Existing backups stay intact. Android version code is now 32.
+
+- **Windows 和 Android** 在收藏列表损坏时仍可启动。应用会跳过无效的特工记录，保留有效收藏、语言设置和武器配置。
+- **「收藏」页** 在已保存的编成中有损坏记录时仍可打开。应用会跳过整份受影响的编成副本，其他编成和未完成的草稿仍可载入和编辑。
+- **数据备份** 在本地存储空间允许时，应用会在原键名后加上 `.invalid`，保存该组数据首次出现异常时的原始内容。已有备份不会被覆盖。Android 版本代码升至 32。
+
+## v1.30 · Safer loading of saved data / 改进本地存档读取
+
+- **Windows and Android** now check saved preferences, games, battle setups, opponent drafts, named rosters, pinned rules and recent teams when loading them. If a collection contains unreadable JSON or has the wrong top-level type, the app uses defaults for that collection and keeps loading the others.
+- **Backup behavior** — When storage permits, the app keeps the first unreadable value under the original key with `.invalid` appended. Later failures leave that copy intact. The app does not automatically repair or restore it.
+- **Known limitation (fixed in v1.31)** — Individual entries can still be invalid. Malformed favorites can prevent startup, and an invalid roster entry can stop **Saved** from opening.
+- **Development** — Added saved-data recovery tests and documented Windows and Android build, signing and verification steps. Android version code is now 31.
+
+- **Windows 和 Android** 现在会在读取时检查偏好设置、进行中的对战、对战准备、对手编成草稿、已命名的编成、置顶规则和最近使用的小队。如果某组数据的 JSON 无法解析或最外层类型不符，应用会对该组使用默认值，继续加载其他数据。
+- **备份方式** — 本地存储允许时，应用会在原键名后加上 `.invalid`，保存首次读取失败的原始数据。后续读取失败不会覆盖这份备份，应用也不会自动修复或还原它。
+- **已知限制（已在 v1.31 修复）** — 单条记录仍可能格式异常。收藏的特工数据异常可能导致应用无法启动，编成记录异常可能导致「收藏」页无法打开。
+- **开发与构建** — 新增存档异常处理测试，并补充 Windows 和 Android 的构建、签名与验证说明。Android 版本代码升至 31。
+
 ## v1.29 · Approved Ops 2024 and 2025 / 历年认证行动
 
 Go to **Missions → Approved Ops 2024 or 2025 → Deployment maps**. The two seasons offer 24 and 36 selections respectively, including the six Octarius layouts from the 2025 Tournament Companion. The six Gallowdark and six open boards are shared, giving 48 distinct diagrams. Choose a board in mission setup to use it during a game. In **Map tool**, switch between inspecting a piece and placing markers. Tap a pin to remove it. Save before leaving. Measurements are approximate. Use the tabletop for exact wall faces, positions, water boundaries and movement.

@@ -27,6 +27,8 @@ if(process.env.DICE_ONLY){
  await require('./dice-check.cjs')(p,click,shot)
  return
 }
+await require('./storage-browser-check.cjs')(p,click)
+if(process.env.STORAGE_ONLY)return
 await shot('desktop')
 const release=require('fs').readFileSync('Android/AndroidManifest.xml','utf8').match(/android:versionName="([^"]+)"/)[1]
 assert.equal(await p.textContent('.brand .version'),'v'+release)

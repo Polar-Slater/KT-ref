@@ -13,6 +13,20 @@ for(const raw of ['{broken','null','[]','42']){
  assert.equal(values.get('game'),raw)
 }
 values.clear();values.set('pins','{}');assert.equal(JSON.stringify(read('pins',[])),'[]');assert.equal(values.get('pins.invalid'),'{}')
+const clean=list=>list.includes(null)?list.filter(x=>x!==null):list
+const readList=()=>context.readSavedCollection('list',[],clean)
+values.set('list','[1]')
+assert.equal(JSON.stringify(readList()),'[1]')
+assert(!values.has('list.invalid'))
+values.set('list','[null,1]')
+assert.equal(JSON.stringify(readList()),'[1]')
+assert.equal(values.get('list'),'[null,1]')
+values.set('list','[2,null]')
+assert.equal(JSON.stringify(readList()),'[2]')
+assert.equal(values.get('list.invalid'),'[null,1]')
+values.delete('list.invalid')
+localStorage.setItem=()=>{throw Error('Storage full')}
+assert.equal(JSON.stringify(readList()),'[2]')
 console.log('Saved data recovery checks passed')
 
 
